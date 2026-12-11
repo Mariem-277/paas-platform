@@ -17,7 +17,7 @@ id "$APP_USER" &>/dev/null || useradd --system --create-home --shell /usr/sbin/n
 
 echo "==> Clonage du dépôt"
 rm -rf "$APP_DIR"
-git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$APP_DIR"
+GIT_TERMINAL_PROMPT=0 git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$APP_DIR"
 chown -R "$APP_USER":"$APP_USER" "$APP_DIR"
 
 write_nginx_proxy() {
